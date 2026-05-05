@@ -1,4 +1,4 @@
-import { Component } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import CommentsList from './CommentsList'
 import AddComment from './AddComment'
 import { Alert } from 'react-bootstrap'
@@ -6,20 +6,12 @@ import { Alert } from 'react-bootstrap'
 const API_URL = 'https://striveschool-api.herokuapp.com/api/comments/'
 const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWYzNDRkMmYwNDIwZDAwMTUxNTVhNmYiLCJpYXQiOjE3Nzc1NTA1NDYsImV4cCI6MTc3ODc2MDE0Nn0.Ag_r3JaxhkJlclAJlS41PLDthzBlTccvfF5FBYakIy8'
 
-class CommentArea extends Component {
-  state = {
-    comments: [],
-  }
+const CommentArea = (props) => {
+  const [comments, setComments] = useState([])
 
-  componentDidUpdate(prevProps) {
-    if (prevProps.asin !== this.props.asin && this.props.asin) {
-      this.fetchComments()
-    }
-  }
-
-  fetchComments = async () => {
+  const fetchComments = useCallback(async () => {
     try {
-      const response = await fetch(API_URL + this.props.asin, {
+      const response = await fetch(API_URL + props.asin, {
         headers: {
           Authorization: `Bearer ${TOKEN}`,
         },
@@ -32,27 +24,31 @@ class CommentArea extends Component {
           .sort((a, b) => b.rate - a.rate)
           .slice(0, 5)
 
-        this.setState({ comments: sortedComments })
+        setComments(sortedComments)
       } else {
         console.log('Errore nel recupero dei commenti')
       }
     } catch (error) {
       console.log(error)
     }
-  }
+  }, [props.asin])
 
-  render() {
-    if (!this.props.asin) {
-      return <Alert variant="info">Seleziona un libro per vedere i commenti</Alert>
+  useEffect(() => {
+    if (props.asin) {
+      fetchComments()
     }
+  }, [props.asin, fetchComments])
 
-    return (
-      <div className="mt-3">
-        <CommentsList comments={this.state.comments} />
-        <AddComment asin={this.props.asin} refreshComments={this.fetchComments} />
-      </div>
-    )
+  if (!props.asin) {
+    return <Alert variant="info">Seleziona un libro per vedere i commenti</Alert>
   }
+
+  return (
+    <div className="mt-3">
+      <CommentsList comments={comments} />
+      <AddComment asin={props.asin} refreshComments={fetchComments} />
+    </div>
+  )
 }
 
 export default CommentArea
