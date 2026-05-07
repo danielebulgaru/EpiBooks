@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { Form, Button } from 'react-bootstrap'
 
 const API_URL = 'https://striveschool-api.herokuapp.com/api/comments/'
-const TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWYzNDRkMmYwNDIwZDAwMTUxNTVhNmYiLCJpYXQiOjE3Nzc1NTA1NDYsImV4cCI6MTc3ODc2MDE0Nn0.Ag_r3JaxhkJlclAJlS41PLDthzBlTccvfF5FBYakIy8'
+const TOKEN =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWYzNDRkMmYwNDIwZDAwMTUxNTVhNmYiLCJpYXQiOjE3Nzc1NTA1NDYsImV4cCI6MTc3ODc2MDE0Nn0.Ag_r3JaxhkJlclAJlS41PLDthzBlTccvfF5FBYakIy8'
 
 const AddComment = (props) => {
   const [formData, setFormData] = useState({
@@ -61,9 +62,7 @@ const AddComment = (props) => {
         <Form.Label>Voto</Form.Label>
         <Form.Select
           value={formData.rate}
-          onChange={(e) =>
-            setFormData({ ...formData, rate: e.target.value })
-          }
+          onChange={(e) => setFormData({ ...formData, rate: e.target.value })}
         >
           <option value="1">1</option>
           <option value="2">2</option>
